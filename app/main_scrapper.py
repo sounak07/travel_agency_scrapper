@@ -266,7 +266,7 @@ def extract_trip_dates(text: str) -> list[Dict[str, Any]]:
                         exists = True
                         break
                 if not exists:
-                    candidates.append({"type":"single","date":d})
+                    candidates.append({"type":"datex","date":d})
     # 6) weekly mention fallback like 'Every Saturday'
     pat_weekly = re.compile(r"\bEvery\s+(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?\b", flags=re.I)
     for m in pat_weekly.finditer(txt):
